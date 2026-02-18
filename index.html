@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Suva School</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background: linear-gradient(135deg,#1e3c72,#2a5298);
+    color:white;
+}
+
+/* Navigation */
+nav{
+    background:rgba(0,0,0,0.6);
+    padding:15px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:20px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+nav a:hover{
+    color:yellow;
+}
+
+/* Sections */
+.section{
+    display:none;
+    padding:60px 20px;
+}
+
+.active{
+    display:block;
+}
+
+/* Button */
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:#ff9800;
+    color:white;
+    cursor:pointer;
+    margin-top:15px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* Input */
+input{
+    padding:10px;
+    border-radius:20px;
+    border:none;
+    outline:none;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('about')">About</a>
+    <a onclick="showPage('academics')">Academics</a>
+    <a onclick="showPage('contact')">Contact</a>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="section active">
+    <h1>🏫 Welcome to Suva School</h1>
+    <p>Empowering Students for a Bright Future ✨</p>
+    <button onclick="welcomeMsg()">Click for Welcome Message</button>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="section">
+    <h1>About Suva School</h1>
+    <p onmouseover="changeText(this)" 
+       onmouseout="resetText(this)">
+       Suva School provides quality education with discipline and values.
+    </p>
+</div>
+
+<!-- ACADEMICS -->
+<div id="academics" class="section">
+    <h1>Our Academics</h1>
+    <p>📚 Classes from LKG to 12th Standard</p>
+    <p>🧪 Well equipped Labs</p>
+    <p>💻 Smart Classrooms</p>
+    <button onclick="changeBackground()">Change Theme</button>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="section">
+    <h1>Contact Us</h1>
+    <p>Email: suvaschool@gmail.com</p>
+    <p>Phone: 9876543210</p>
+    <input type="text" id="name" placeholder="Enter your name">
+    <button onclick="greetUser()">Submit</button>
+    <p id="output"></p>
+</div>
+
+<script>
+
+/* Navigation Function */
+function showPage(pageId){
+    var sections=document.querySelectorAll(".section");
+    sections.forEach(function(section){
+        section.classList.remove("active");
+    });
+    document.getElementById(pageId).classList.add("active");
+}
+
+/* Home Button */
+function welcomeMsg(){
+    alert("Welcome to Suva School 🎓✨");
+}
+
+/* About Page Hover */
+function changeText(element){
+    element.innerHTML="🌟 We focus on Excellence, Discipline & Success!";
+}
+
+function resetText(element){
+    element.innerHTML="Suva School provides quality education with discipline and values.";
+}
+
+/* Academics Theme Change */
+function changeBackground(){
+    document.body.style.background=
+    "linear-gradient(135deg,#ff512f,#dd2476)";
+}
+
+/* Contact Form */
+function greetUser(){
+    var name=document.getElementById("name").value;
+    document.getElementById("output").innerHTML=
+    "Thank you "+name+" for contacting Suva School 🎉";
+}
+
+</script>
+
+</body>
+</html>
